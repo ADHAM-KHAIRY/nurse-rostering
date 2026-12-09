@@ -1,5 +1,6 @@
 # experiments.py
-# The experiments of the report. Prints the tables and saves ga_plot.png and ma_plot.png.
+# The experiments of the report. Prints the tables and saves the plots
+# (ga_plot.png, ma_plot.png, compare_quality.png, compare_time.png).
 #     python experiments.py        (takes about 5 minutes)
 
 import random
@@ -22,7 +23,8 @@ MA_GENERATIONS = 300
 
 
 def test(name, algorithm, days, generations, settings=DEFAULT):
-    """Runs one algorithm RUNS times and prints one line of the table."""
+    """Runs one algorithm RUNS times and prints one line of the table.
+    Returns the average fitness and the average time of one run."""
     results = []
     valid = 0
     start = time.time()
@@ -35,6 +37,7 @@ def test(name, algorithm, days, generations, settings=DEFAULT):
     seconds = (time.time() - start) / RUNS
     print(name.ljust(28), "average:", str(sum(results) / RUNS).ljust(8), "best:", str(min(results)).ljust(6),
           "worst:", str(max(results)).ljust(6), "valid runs:", valid, "of", RUNS, "  time:", round(seconds, 2), "s")
+    return sum(results) / RUNS, seconds
 
 
 def test_setting(key, value):
@@ -64,6 +67,32 @@ def save_plot(best_history, average_history, title, filename):
     plt.close()
 
 
+def save_bar_chart(values, ylabel, title, filename, log_scale):
+    """Bar chart that compares the three algorithms. values = {days: [BT, GA, MA]}"""
+    names = ["Backtracking", "GA", "MA"]
+    plt.figure(figsize=(8, 3.5))
+    position = 1
+    for days in values:
+        plt.subplot(1, len(values), position)
+        bars = plt.bar(names, values[days], color=["tab:green", "tab:blue", "tab:orange"])
+        labels = []
+        for value in values[days]:
+            if value < 0.001:
+                labels.append("< 0.001")
+            else:
+                labels.append(str(round(value, 2)))
+        plt.bar_label(bars, labels=labels)
+        if log_scale:
+            plt.yscale("log")
+        plt.ylabel(ylabel)
+        plt.title(title + ", " + str(days) + " days")
+        plt.margins(y=0.2)
+        position += 1
+    plt.tight_layout()
+    plt.savefig(filename, dpi=150)
+    plt.close()
+
+
 print("Experiment 1: backtracking search")
 for days in [7, 14, 28]:
     for sort_nurses in [False, True]:
@@ -76,10 +105,22 @@ for days in [7, 14, 28]:
 
 print()
 print("Experiment 2: genetic algorithm against memetic algorithm")
+quality = {}   # days -> fitness of [backtracking, GA, MA]
+seconds = {}   # days -> time of [backtracking, GA, MA]
 for days in [14, 28]:
+    start = time.time()
+    roster = backtracking_search(days)
+    bt_seconds = time.time() - start
     test(str(days) + " days GA 300 generations", genetic_algorithm, days, 300)
-    test(str(days) + " days GA 1200 generations", genetic_algorithm, days, GA_GENERATIONS)
-    test(str(days) + " days MA 300 generations", memetic_algorithm, days, MA_GENERATIONS)
+    ga_fitness, ga_seconds = test(str(days) + " days GA 1200 generations", genetic_algorithm, days, GA_GENERATIONS)
+    ma_fitness, ma_seconds = test(str(days) + " days MA 300 generations", memetic_algorithm, days, MA_GENERATIONS)
+    quality[days] = [fitness(roster), ga_fitness, ma_fitness]
+    seconds[days] = [bt_seconds, ga_seconds, ma_seconds]
+
+# charts that compare the three algorithms (GA with 1200 generations, MA with 300 generations)
+save_bar_chart(quality, "average fitness (lower is better)", "Quality", "compare_quality.png", False)
+save_bar_chart(seconds, "seconds per run (log scale)", "Time", "compare_time.png", True)
+print("saved compare_quality.png and compare_time.png")
 
 # separate plots of the GA and the MA across the generations (one run, 14 days)
 random.seed(0)

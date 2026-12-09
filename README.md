@@ -16,9 +16,9 @@ A ward with 8 nurses (3 senior, 5 junior) and three shifts: D = day, N = night, 
 | `web.py` | the web interface (Flask): inputs, roster, score and plot |
 | `templates/index.html` | the web page |
 | `main.py` | console version: runs the three algorithms once |
-| `experiments.py` | the experiments of the report, saves `ga_plot.png` and `ma_plot.png` |
-| `Report.docx` | the documentation |
-| `diagrams/` | the diagrams and the screenshot used in the report |
+| `experiments.py` | the experiments of the report, saves the plots (`ga_plot.png`, `ma_plot.png`, `compare_quality.png`, `compare_time.png`) |
+| `Report.pdf` | the documentation |
+| `diagrams/` | block diagram, flowcharts, use-case diagram and the screenshot used in the report |
 
 ## Run
 
