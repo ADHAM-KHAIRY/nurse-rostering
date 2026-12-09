@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Hospital Nurse Rostering</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background: #f4f6f8; color: #222; }
+    h1 { font-size: 22px; margin: 0 0 15px 0; }
+    h2 { font-size: 16px; margin: 0 0 10px 0; }
+    .page { display: flex; gap: 20px; align-items: flex-start; }
+    .box { background: white; border: 1px solid #ccd; border-radius: 6px; padding: 15px; }
+    .inputs { width: 270px; }
+    .outputs { flex: 1; }
+    label { display: block; margin-top: 8px; font-size: 14px; }
+    input[type=text], select { width: 120px; float: right; padding: 2px; }
+    .group { margin-top: 16px; font-weight: bold; font-size: 13px; border-top: 1px solid #ddd; padding-top: 8px; }
+    button { margin-top: 18px; width: 100%; padding: 9px; font-size: 15px; background: #2d6cdf; color: white; border: none; border-radius: 4px; cursor: pointer; }
+    .error { background: #fde2e2; border: 1px solid #d66; padding: 10px; border-radius: 4px; }
+    .valid { color: #1b7a2f; font-weight: bold; }
+    .invalid { color: #c22; font-weight: bold; }
+    table { border-collapse: collapse; margin: 12px 0; }
+    th, td { border: 1px solid #bbb; padding: 3px 7px; text-align: center; font-size: 13px; }
+    td.nurse { text-align: left; white-space: nowrap; }
+    .D { background: #ffd966; }
+    .N { background: #b4a7d6; }
+    .C { background: #93c47d; }
+    .off { background: #eeeeee; color: #999; }
+    .legend span { padding: 2px 8px; margin-right: 6px; border: 1px solid #bbb; font-size: 13px; }
+    img { max-width: 100%; }
+  </style>
+</head>
+<body>
+  <h1>Hospital Nurse Rostering</h1>
+  <div class="page">
+
+    <!-- inputs -->
+    <form method="post" class="box inputs">
+      <h2>Inputs</h2>
+      <label>Algorithm
+        <select name="algorithm">
+          {% for option in ["Backtracking", "Genetic", "Memetic"] %}
+          <option {% if form["algorithm"] == option %}selected{% endif %}>{{ option }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Weeks (1 to 4) <input type="text" name="weeks" value="{{ form['weeks'] }}"></label>
+      <label>Random seed <input type="text" name="seed" value="{{ form['seed'] }}"></label>
+
+      <div class="group">Genetic / Memetic only</div>
+      <label>Generations <input type="text" name="generations" value="{{ form['generations'] }}"></label>
+      <label>Population size <input type="text" name="population" value="{{ form['population'] }}"></label>
+      <label>Mutation rate <input type="text" name="mutation_rate" value="{{ form['mutation_rate'] }}"></label>
+      <label>Parent selection
+        <select name="selection">
+          {% for option in ["tournament", "roulette"] %}
+          <option {% if form["selection"] == option %}selected{% endif %}>{{ option }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Crossover
+        <select name="crossover">
+          {% for option in ["one_point", "uniform"] %}
+          <option {% if form["crossover"] == option %}selected{% endif %}>{{ option }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Mutation
+        <select name="mutation">
+          {% for option in ["random", "swap"] %}
+          <option {% if form["mutation"] == option %}selected{% endif %}>{{ option }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Survivors
+        <select name="survivors">
+          {% for option in ["children", "best"] %}
+          <option {% if form["survivors"] == option %}selected{% endif %}>{{ option }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Elitism <input type="checkbox" name="elitism" {% if "elitism" in form %}checked{% endif %}></label>
+
+      <div class="group">Memetic only</div>
+      <label>Swaps per child <input type="text" name="swap_tries" value="{{ form['swap_tries'] }}"></label>
+
+      <button type="submit">Run</button>
+    </form>
+
+    <!-- outputs -->
+    <div class="box outputs">
+      <h2>Outputs</h2>
+
+      {% if error %}
+        <p class="error">{{ error }}</p>
+      {% elif rows %}
+        <p>
+          {{ name }} finished in {{ seconds }} s.
+          {% if hard == 0 %}
+            <span class="valid">VALID roster (no hard constraint broken).</span>
+          {% else %}
+            <span class="invalid">NOT valid: {{ hard }} hard constraint(s) broken.</span>
+          {% endif %}
+          <br>
+          Soft penalty: <b>{{ soft }}</b> &nbsp; Fitness: <b>{{ fitness }}</b>
+          {% if name == "Backtracking" %}
+            &nbsp; Steps: <b>{{ steps }}</b> &nbsp; Backtracks: <b>{{ backtracks }}</b>
+          {% endif %}
+        </p>
+
+        <table>
+          <tr>
+            <th>Nurse</th>
+            {% for day in day_names %}<th>{{ day }}</th>{% endfor %}
+            <th>Shifts</th>
+          </tr>
+          {% for row in rows %}
+          <tr>
+            <td class="nurse">{{ row["name"] }}</td>
+            {% for shift in row["shifts"] %}
+            <td class="{% if shift == '-' %}off{% else %}{{ shift }}{% endif %}">{{ shift }}</td>
+            {% endfor %}
+            <td>{{ row["total"] }}</td>
+          </tr>
+          {% endfor %}
+        </table>
+        <p class="legend">
+          <span class="D">D = day</span><span class="N">N = night</span><span class="C">C = on-call</span><span class="off">- = off</span>
+        </p>
+
+        {% if plot %}
+          <img src="data:image/png;base64,{{ plot }}" alt="fitness across the generations">
+        {% else %}
+          <p>Backtracking has no generations, so there is no plot.</p>
+        {% endif %}
+      {% else %}
+        <p>Choose the inputs and press Run.</p>
+      {% endif %}
+    </div>
+
+  </div>
+</body>
+</html>
