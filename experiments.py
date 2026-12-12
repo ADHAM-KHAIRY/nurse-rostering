@@ -1,6 +1,6 @@
 # experiments.py
 # The experiments of the report. Prints the tables and saves the plots
-# in the folder plots/ (ga_plot.png, ma_plot.png, compare_quality.png, compare_time.png).
+# in the folder plots/ (two convergence curves and two bar charts).
 #     python experiments.py        (takes about 5 minutes)
 
 import os
@@ -121,18 +121,18 @@ for days in [14, 28]:
     seconds[days] = [bt_seconds, ga_seconds, ma_seconds]
 
 # charts that compare the three algorithms (GA with 1200 generations, MA with 300 generations)
-save_bar_chart(quality, "average fitness (lower is better)", "Quality", "plots/compare_quality.png", False)
-save_bar_chart(seconds, "seconds per run (log scale)", "Time", "plots/compare_time.png", True)
-print("saved plots/compare_quality.png and plots/compare_time.png")
+save_bar_chart(quality, "average fitness (lower is better)", "Quality", "plots/bar_chart_solution_quality_comparison.png", False)
+save_bar_chart(seconds, "seconds per run (log scale)", "Time", "plots/bar_chart_execution_time_comparison.png", True)
+print("saved the two bar charts in plots/")
 
 # separate plots of the GA and the MA across the generations (one run, 14 days)
 random.seed(0)
 roster, best_history, average_history = genetic_algorithm(14, 300)
-save_plot(best_history, average_history, "Genetic algorithm, 14 days", "plots/ga_plot.png")
+save_plot(best_history, average_history, "Genetic algorithm, 14 days", "plots/convergence_curve_genetic_algorithm.png")
 random.seed(0)
 roster, best_history, average_history = memetic_algorithm(14, 300)
-save_plot(best_history, average_history, "Memetic algorithm, 14 days", "plots/ma_plot.png")
-print("saved plots/ga_plot.png and plots/ma_plot.png")
+save_plot(best_history, average_history, "Memetic algorithm, 14 days", "plots/convergence_curve_memetic_algorithm.png")
+print("saved the two convergence curves in plots/")
 
 print()
 print("Experiment 3: effect of every setting (14 days, GA 1200 generations, MA 300 generations)")

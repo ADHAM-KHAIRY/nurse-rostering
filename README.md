@@ -22,11 +22,18 @@ nurse-rostering/
 ├── templates/
 │   └── index.html        the web page
 ├── plots/                made by experiments.py
-│   ├── ga_plot.png       GA fitness across the generations
-│   ├── ma_plot.png       MA fitness across the generations
-│   ├── compare_quality.png
-│   └── compare_time.png
-└── diagrams/             block diagram, flowcharts, use-case diagram, screenshot (used in the report)
+│   ├── convergence_curve_genetic_algorithm.png        line chart: GA fitness across the generations
+│   ├── convergence_curve_memetic_algorithm.png        line chart: MA fitness across the generations
+│   ├── bar_chart_solution_quality_comparison.png      average fitness of backtracking / GA / MA
+│   └── bar_chart_execution_time_comparison.png        time per run of backtracking / GA / MA
+└── diagrams/             used in the report
+    ├── block_diagram_system_data_flow.png             main parts of the system and the data flow
+    ├── module_dependency_diagram_project_files.png    which file uses which file
+    ├── flowchart_backtracking_search.png
+    ├── flowchart_genetic_algorithm.png
+    ├── flowchart_memetic_algorithm.png                 with the local search step
+    ├── uml_use_case_diagram.png                        what the user can do
+    └── screenshot_web_interface.png
 ```
 
 ## Run
