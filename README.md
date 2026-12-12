@@ -33,9 +33,11 @@ python experiments.py
 
 | Member | Level | Part |
 |---|---|---|
-| Abdo | hard | `genetic.py` (selection, crossover, mutation, survivors, elitism), flowchart, report section 6.4 |
-| Hamza | hard | `backtracking.py`, states / actions / state space, flowchart, experiment 1, report sections 6.1 and 6.2 |
-| Baraa | middle | `memetic.py` (local search), `web.py` + `templates/index.html` (web interface), report sections 2 and 6.5 |
-| Belal | middle | `rules.py` (constraints, encoding, fitness), report sections 1, 3 and 6.3 |
-| Belal soc tier -2 | middle | `experiments.py`, plots, analysis, report sections 4, 6.6, 6.7 and 7 |
-| Adham | easy | `data.py`, `main.py`, report section 5 (dataset) |
+| Abdelrahman Samy Zein El Abdein | hard | `genetic.py` (selection, crossover, mutation, survivors, elitism), flowchart, report section 6.4, paper [3] |
+| Hamza Waleed Mohammed | hard | `backtracking.py`, states / actions / state space, flowchart, experiment 1, report sections 6.1 and 6.2, paper [6] |
+| Al Baraa Mohammed Mahmoad | middle | `memetic.py` (local search), `web.py` + `templates/index.html` (web interface), report sections 2 and 6.5, paper [4] |
+| Belal Mohammed Ramadan | middle | `rules.py` (constraints, encoding, fitness), report sections 1, 3 and 6.3, paper [1] |
+| Belal Ahmed Mohammed | middle | `experiments.py`, plots, analysis, report sections 6.6, 6.7 and 7, paper [2] |
+| Adham Khairy Ramadan | easy | `data.py`, `main.py`, report section 5 (dataset), paper [5] |
+
+Every member also reviewed one paper of the literature review (report section 4).
