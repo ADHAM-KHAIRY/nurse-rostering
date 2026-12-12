@@ -11,16 +11,17 @@ nurse-rostering/
 ├── README.md
 ├── Report.pdf            the documentation
 ├── requirements.txt
-├── web.py                run this: the web interface (Flask)
+├── web.py                run this: the web interface (Flask), two pages
 ├── main.py               run this: console version, the three algorithms once
-├── experiments.py        run this: the experiments of the report
+├── experiments.py        run this: all the experiments of the report (also used by the web page)
 ├── data.py               the nurses, their wishes and the limits
 ├── rules.py              counts broken hard / soft constraints, fitness, prints a roster
 ├── backtracking.py       backtracking search (valid roster, hard constraints only)
 ├── genetic.py            genetic algorithm (selection, crossover, mutation, survivors, elitism)
 ├── memetic.py            genetic algorithm + swap local search
 ├── templates/
-│   └── index.html        the web page
+│   ├── index.html        page 1: run one algorithm
+│   └── experiments.html  page 2: run one experiment
 ├── plots/                made by experiments.py
 │   ├── convergence_curve_genetic_algorithm.png        line chart: GA fitness across the generations
 │   ├── convergence_curve_memetic_algorithm.png        line chart: MA fitness across the generations
@@ -33,27 +34,28 @@ nurse-rostering/
     ├── flowchart_genetic_algorithm.png
     ├── flowchart_memetic_algorithm.png                 with the local search step
     ├── uml_use_case_diagram.png                        what the user can do
-    └── screenshot_web_interface.png
+    ├── screenshot_web_interface.png
+    └── screenshot_experiments_page.png
 ```
 
 ## Run
 
 ```
 pip install matplotlib flask
-python web.py          # then open http://127.0.0.1:5000 in the browser
+python web.py          # then open http://127.0.0.1:5000 in the browser (page "Experiments" runs one experiment)
 python main.py
 python experiments.py
 ```
 
 ## Team
 
-| Member | Level | Part |
-|---|---|---|
-| Abdelrahman Samy Zein El Abdein | hard | `genetic.py` (selection, crossover, mutation, survivors, elitism), flowchart, report section 6.4, paper [3] |
-| Hamza Waleed Mohammed | hard | `backtracking.py`, states / actions / state space, flowchart, experiment 1, report sections 6.1 and 6.2, paper [6] |
-| Al Baraa Mohammed Mahmoad | middle | `memetic.py` (local search), `web.py` + `templates/index.html` (web interface), report sections 2 and 6.5, paper [4] |
-| Belal Mohammed Ramadan | middle | `rules.py` (constraints, encoding, fitness), report sections 1, 3 and 6.3, paper [1] |
-| Belal Ahmed Mohammed | middle | `experiments.py`, plots, analysis, report sections 6.6, 6.7 and 7, paper [2] |
-| Adham Khairy Ramadan | easy | `data.py`, `main.py`, report section 5 (dataset), paper [5] |
+| Member | Part |
+|---|---|
+| Abdelrahman Samy Zein El Abdein | `genetic.py` (selection, crossover, mutation, survivors, elitism), flowchart, report section 6.4, paper [3] |
+| Hamza Waleed Mohammed | `backtracking.py`, states / actions / state space, flowchart, experiment 1, report sections 6.1 and 6.2, paper [6] |
+| Al Baraa Mohammed Mahmoad | `memetic.py` (local search), `web.py` + `templates/` (web interface, two pages), report sections 2 and 6.5, paper [4] |
+| Belal Mohammed Ramadan | `rules.py` (constraints, encoding, fitness), report sections 1, 3 and 6.3, paper [1] |
+| Belal Ahmed Mohammed | `experiments.py`, plots, analysis, report sections 6.6, 6.7 and 7, paper [2] |
+| Adham Khairy Ramadan | `data.py`, `main.py`, report section 5 (dataset), paper [5] |
 
 Every member also reviewed one paper of the literature review (report section 4).

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Hospital Nurse Rostering - Experiments</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background: #f4f6f8; color: #222; }
+    h1 { font-size: 22px; margin: 0 0 15px 0; }
+    h2 { font-size: 16px; margin: 0 0 10px 0; }
+    .menu { margin-bottom: 15px; font-size: 14px; }
+    .page { display: flex; gap: 20px; align-items: flex-start; }
+    .box { background: white; border: 1px solid #ccd; border-radius: 6px; padding: 15px; }
+    .inputs { width: 300px; }
+    .outputs { flex: 1; }
+    p { font-size: 14px; }
+    label { display: block; margin-top: 8px; font-size: 14px; }
+    input[type=text] { width: 60px; float: right; padding: 2px; }
+    select { width: 100%; padding: 2px; margin-top: 3px; }
+    .group { margin-top: 16px; font-weight: bold; font-size: 13px; border-top: 1px solid #ddd; padding-top: 8px; }
+    .note { font-size: 12px; color: #666; }
+    button { margin-top: 18px; width: 100%; padding: 9px; font-size: 15px; background: #2d6cdf; color: white; border: none; border-radius: 4px; cursor: pointer; }
+    .error { background: #fde2e2; border: 1px solid #d66; padding: 10px; border-radius: 4px; }
+    table { border-collapse: collapse; margin: 12px 0; }
+    th, td { border: 1px solid #bbb; padding: 4px 10px; text-align: center; font-size: 13px; }
+    th { background: #e8eef7; }
+    td:first-child { text-align: left; }
+    pre { background: #1e1e1e; color: #e6e6e6; padding: 10px; border-radius: 4px; font-size: 12px; overflow-x: auto; }
+    img { max-width: 100%; display: block; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1>Hospital Nurse Rostering</h1>
+  <p class="menu"><a href="/">Run one algorithm</a> &nbsp;|&nbsp; <b>Experiments</b></p>
+  <div class="page">
+
+    <!-- inputs -->
+    <!-- when Run is pressed the button shows "Running..." until the new page arrives -->
+    <form method="post" class="box inputs" onsubmit="this.querySelector('button').textContent = 'Running...'">
+      <h2>Inputs</h2>
+      <label>Experiment
+        <select name="experiment">
+          <option value="1" {% if form["experiment"] == "1" %}selected{% endif %}>1 - Backtracking: with and without the heuristic</option>
+          <option value="2" {% if form["experiment"] == "2" %}selected{% endif %}>2 - GA against MA (and backtracking)</option>
+          <option value="3" {% if form["experiment"] == "3" %}selected{% endif %}>3 - Effect of one setting on GA and MA</option>
+        </select>
+      </label>
+
+      <div class="group">Experiments 2 and 3 only</div>
+      <label>Weeks (1 to 4) <input type="text" name="weeks" value="{{ form['weeks'] }}"></label>
+      <label>Runs of every test (1 to 10) <input type="text" name="runs" value="{{ form['runs'] }}"></label>
+
+      <div class="group">Experiment 3 only</div>
+      <label>Setting to change
+        <select name="group">
+          {% for option in groups %}
+          <option {% if form["group"] == option %}selected{% endif %}>{{ option }}</option>
+          {% endfor %}
+        </select>
+      </label>
+
+      <button type="submit">Run</button>
+      <p class="note">Experiment 1 is instant. Experiments 2 and 3 take a few seconds with 3 runs
+        and up to two minutes with 10 runs and 4 weeks. The page waits until the experiment is finished.</p>
+    </form>
+
+    <!-- outputs -->
+    <div class="box outputs">
+      <h2>Outputs</h2>
+
+      {% if error %}
+        <p class="error">{{ error }}</p>
+      {% elif rows %}
+        <p><b>{{ title }}</b><br>Finished in {{ seconds }} s.
+          {% if form["experiment"] != "1" %}Fitness: lower is better; a fitness of 1000 or more means a broken hard constraint.{% endif %}</p>
+
+        <table>
+          <tr>{% for name in header %}<th>{{ name }}</th>{% endfor %}</tr>
+          {% for row in rows %}
+          <tr>{% for value in row %}<td>{{ value }}</td>{% endfor %}</tr>
+          {% endfor %}
+        </table>
+
+        <h2>Log</h2>
+        <pre>{{ log }}</pre>
+
+        {% for plot in plots %}
+          <img src="data:image/png;base64,{{ plot }}" alt="bar chart of the experiment">
+        {% endfor %}
+      {% else %}
+        <p>Choose an experiment and press Run.</p>
+      {% endif %}
+    </div>
+
+  </div>
+</body>
+</html>

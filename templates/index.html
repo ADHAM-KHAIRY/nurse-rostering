@@ -27,14 +27,17 @@
     .off { background: #eeeeee; color: #999; }
     .legend span { padding: 2px 8px; margin-right: 6px; border: 1px solid #bbb; font-size: 13px; }
     img { max-width: 100%; }
+    .menu { margin-bottom: 15px; font-size: 14px; }
   </style>
 </head>
 <body>
   <h1>Hospital Nurse Rostering</h1>
+  <p class="menu"><b>Run one algorithm</b> &nbsp;|&nbsp; <a href="/experiments">Experiments</a></p>
   <div class="page">
 
     <!-- inputs -->
-    <form method="post" class="box inputs">
+    <!-- when Run is pressed the button shows "Running..." until the new page arrives -->
+    <form method="post" class="box inputs" onsubmit="this.querySelector('button').textContent = 'Running...'">
       <h2>Inputs</h2>
       <label>Algorithm
         <select name="algorithm">
