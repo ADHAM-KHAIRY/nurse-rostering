@@ -4,21 +4,30 @@ AI310 / CS361 project 18: backtracking search, a genetic algorithm and a memetic
 
 A ward with 8 nurses (3 senior, 5 junior) and three shifts: D = day, N = night, C = on-call, - = off.
 
-## Files
+## Folder structure
 
-| File | What it does |
-|---|---|
-| `data.py` | the nurses, their wishes and the limits |
-| `rules.py` | counts broken hard / soft constraints, fitness, prints a roster |
-| `backtracking.py` | backtracking search (valid roster, hard constraints only) |
-| `genetic.py` | genetic algorithm (selection, crossover, mutation, survivors, elitism) |
-| `memetic.py` | genetic algorithm + swap local search |
-| `web.py` | the web interface (Flask): inputs, roster, score and plot |
-| `templates/index.html` | the web page |
-| `main.py` | console version: runs the three algorithms once |
-| `experiments.py` | the experiments of the report, saves the plots (`ga_plot.png`, `ma_plot.png`, `compare_quality.png`, `compare_time.png`) |
-| `Report.pdf` | the documentation |
-| `diagrams/` | block diagram, flowcharts, use-case diagram and the screenshot used in the report |
+```
+nurse-rostering/
+├── README.md
+├── Report.pdf            the documentation
+├── requirements.txt
+├── web.py                run this: the web interface (Flask)
+├── main.py               run this: console version, the three algorithms once
+├── experiments.py        run this: the experiments of the report
+├── data.py               the nurses, their wishes and the limits
+├── rules.py              counts broken hard / soft constraints, fitness, prints a roster
+├── backtracking.py       backtracking search (valid roster, hard constraints only)
+├── genetic.py            genetic algorithm (selection, crossover, mutation, survivors, elitism)
+├── memetic.py            genetic algorithm + swap local search
+├── templates/
+│   └── index.html        the web page
+├── plots/                made by experiments.py
+│   ├── ga_plot.png       GA fitness across the generations
+│   ├── ma_plot.png       MA fitness across the generations
+│   ├── compare_quality.png
+│   └── compare_time.png
+└── diagrams/             block diagram, flowcharts, use-case diagram, screenshot (used in the report)
+```
 
 ## Run
 

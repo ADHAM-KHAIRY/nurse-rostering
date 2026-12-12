@@ -1,8 +1,9 @@
 # experiments.py
 # The experiments of the report. Prints the tables and saves the plots
-# (ga_plot.png, ma_plot.png, compare_quality.png, compare_time.png).
+# in the folder plots/ (ga_plot.png, ma_plot.png, compare_quality.png, compare_time.png).
 #     python experiments.py        (takes about 5 minutes)
 
+import os
 import random
 import time
 
@@ -13,6 +14,8 @@ from backtracking import backtracking as backtracking_search
 from genetic import genetic_algorithm, DEFAULT
 from memetic import memetic_algorithm
 from rules import fitness, count_hard, count_soft
+
+os.makedirs("plots", exist_ok=True)   # the folder for the pictures
 
 RUNS = 10   # every GA / MA setting is run 10 times with seeds 0..9
 
@@ -118,18 +121,18 @@ for days in [14, 28]:
     seconds[days] = [bt_seconds, ga_seconds, ma_seconds]
 
 # charts that compare the three algorithms (GA with 1200 generations, MA with 300 generations)
-save_bar_chart(quality, "average fitness (lower is better)", "Quality", "compare_quality.png", False)
-save_bar_chart(seconds, "seconds per run (log scale)", "Time", "compare_time.png", True)
-print("saved compare_quality.png and compare_time.png")
+save_bar_chart(quality, "average fitness (lower is better)", "Quality", "plots/compare_quality.png", False)
+save_bar_chart(seconds, "seconds per run (log scale)", "Time", "plots/compare_time.png", True)
+print("saved plots/compare_quality.png and plots/compare_time.png")
 
 # separate plots of the GA and the MA across the generations (one run, 14 days)
 random.seed(0)
 roster, best_history, average_history = genetic_algorithm(14, 300)
-save_plot(best_history, average_history, "Genetic algorithm, 14 days", "ga_plot.png")
+save_plot(best_history, average_history, "Genetic algorithm, 14 days", "plots/ga_plot.png")
 random.seed(0)
 roster, best_history, average_history = memetic_algorithm(14, 300)
-save_plot(best_history, average_history, "Memetic algorithm, 14 days", "ma_plot.png")
-print("saved ga_plot.png and ma_plot.png")
+save_plot(best_history, average_history, "Memetic algorithm, 14 days", "plots/ma_plot.png")
+print("saved plots/ga_plot.png and plots/ma_plot.png")
 
 print()
 print("Experiment 3: effect of every setting (14 days, GA 1200 generations, MA 300 generations)")
