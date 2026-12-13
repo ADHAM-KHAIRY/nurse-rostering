@@ -10,6 +10,7 @@ A ward with 8 nurses (3 senior, 5 junior) and three shifts: D = day, N = night, 
 nurse-rostering/
 ├── README.md
 ├── Report.pdf            the documentation
+├── Literature_Review_Papers.pdf   one page for each of the six papers of the literature review
 ├── requirements.txt
 ├── web.py                run this: the web interface (Flask), two pages
 ├── main.py               run this: console version, the three algorithms once
