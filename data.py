@@ -7,17 +7,17 @@ CHOICES = ["D", "N", "C", "-"]   # everything a nurse can have on one day
 
 DAY_NAMES = ["Sa", "Su", "Mo", "Tu", "We", "Th", "Fr"]   # the week starts on Saturday
 
-# Every nurse: name, level, and the week days she would like to have off
+# Every nurse (named after Harry Potter characters): name, level, and the week days she would like to have off
 # (0 = Saturday, 1 = Sunday, ... 6 = Friday).
 NURSES = [
-    ["Mona",  "senior", [6]],
-    ["Omar",  "senior", [5, 6]],
-    ["Hala",  "senior", [0]],
-    ["Sara",  "junior", [6]],
-    ["Karim", "junior", [5, 6]],
-    ["Nour",  "junior", [2, 6]],
-    ["Ali",   "junior", [3]],
-    ["Laila", "junior", [0, 6]],
+    ["Poppy",    "senior", [6]],
+    ["Minerva",  "senior", [5, 6]],
+    ["Severus",  "senior", [0]],
+    ["Harry",    "junior", [6]],
+    ["Ron",      "junior", [5, 6]],
+    ["Hermione", "junior", [2, 6]],
+    ["Neville",  "junior", [3]],
+    ["Luna",     "junior", [0, 6]],
 ]
 
 # ---- hard constraints (must never be broken) ----

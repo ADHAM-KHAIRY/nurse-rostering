@@ -89,13 +89,13 @@ def fitness(roster):
 
 def print_roster(roster):
     days = len(roster[0])
-    header = "            "
+    header = "              "
     for day in range(days):
         header += DAY_NAMES[day % 7] + " "
     print(header)
     for nurse in range(len(roster)):
         name = NURSES[nurse][0] + " (" + NURSES[nurse][1][0].upper() + ")"
-        line = name.ljust(12)
+        line = name.ljust(14)
         for day in range(days):
             line += roster[nurse][day] + "  "
         print(line + "  shifts: " + str(days - roster[nurse].count(OFF)))
